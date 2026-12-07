@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Shine Valeting & Detailing</title>
+    <!-- Font Awesome for sleek automotive & social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --primary: #facc15;
+            --text-main: #ffffff;
+            --text-muted: #a3a3a3;
+            --whatsapp-green: #25d366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #000000;
+            border-bottom: 2px solid var(--primary);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), url('images/star-shine-unit.jpg') center/cover no-repeat;
+            padding: 5rem 1rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        /* CTAs Panel */
+        .cta-box {
+            background: var(--card-bg);
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .cta-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: #ffffff;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebd54;
+            transform: translateY(-2px);
+        }
+
+        .btn-email {
+            background-color: var(--primary);
+            color: #000000;
+        }
+
+        .btn-email:hover {
+            background-color: #e2b710;
+            transform: translateY(-2px);
+        }
+
+        /* Info & Social Layout */
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--primary);
+            padding: 2rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .contact-list i {
+            color: var(--primary);
+            margin-top: 0.25rem;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-list a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-list a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.5rem 0;
+            transition: color 0.2s ease;
+        }
+
+        .social-link i {
+            font-size: 1.4rem;
+            width: 24px;
+        }
+
+        .social-link.insta:hover {
+            color: #e1306c;
+        }
+
+        .social-link.fb:hover {
+            color: #1877f2;
+        }
+
+        footer {
+            background-color: #050505;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 600px) {
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-text">Star Shine <span>Auto Detailing</span></div>
+    </header>
+
+    <section class="hero">
+        <h1>Premium Valeting & Detailing</h1>
+        <p>Professional automotive care across Coatbridge and surrounding areas. Bringing back that flawless showroom finish.</p>
+    </section>
+
+    <main class="container">
+        
+        <!-- Interactive Instant Actions -->
+        <div class="cta-box">
+            <h3>Get in Touch Instantly</h3>
+            <div class="btn-group">
+                <a href="https://wa.me/447928549023" class="btn btn-whatsapp" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Contact Us on WhatsApp
+                </a>
+                <a href="mailto:starshinevaleting@gmail.com" class="btn btn-email">
+                    <i class="fa-solid fa-envelope"></i> Email Us Directly
+                </a>
+            </div>
+        </div>
+
+        <h2 class="section-title">Contact & Location</h2>
+        
+        <div class="grid-info">
+            <!-- Address & Phone Card -->
+            <div class="card">
+                <h4><i class="fa-solid fa-map-location-dot"></i> Business Details</h4>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>2 Stewart Street,<br>Coatbridge, ML5 2BX</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+447928549023">+44 7928 549023</a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:starshinevaleting@gmail.com">starshinevaleting@gmail.com</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Social Media Channels Card -->
+            <div class="card">
+                <h4><i class="fa-solid fa-share-nodes"></i> Follow Our Work</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/star_shine_auto_detailing/" class="social-link insta" target="_blank">
+                        <i class="fa-brands fa-instagram"></i> Instagram (@star_shine_auto_detailing)
+                    </a>
+                    <a href="https://www.facebook.com/starshinecoatbridge/" class="social-link fb" target="_blank">
+                        <i class="fa-brands fa-facebook"></i> Facebook (Star Shine Coatbridge)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Star Shine Valeting & Detailing. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
